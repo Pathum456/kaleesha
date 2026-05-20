@@ -798,30 +798,33 @@
 
                 <!-- Right Interaction Messaging Form -->
                 <div class="lg:col-span-7">
+                    <!-- Web3Forms Integration -->
                     <form id="contactForm" onsubmit="handleFormSubmission(event)" class="glass-card rounded-2xl p-8 space-y-6">
+                        <input type="hidden" name="access_key" value="429a9692-af2e-4ce5-9b24-5514bba19749">
+                        
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="clientName">Your Name</label>
-                                <input id="clientName" required type="text" placeholder="John Doe" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
+                                <input id="clientName" name="name" required type="text" placeholder="John Doe" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="clientEmail">Email Address</label>
-                                <input id="clientEmail" required type="email" placeholder="john@example.com" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
+                                <input id="clientEmail" name="email" required type="email" placeholder="john@example.com" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="subject">Project Subject</label>
-                            <input id="subject" required type="text" placeholder="Enterprise System integration" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
+                            <input id="subject" name="subject" required type="text" placeholder="Enterprise System integration" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
                         </div>
 
                         <div>
                             <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="message">Detailed Requirement Brief</label>
-                            <textarea id="message" required rows="5" placeholder="Describe the scope, technology preferences, and expected schedule..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors"></textarea>
+                            <textarea id="message" name="message" required rows="5" placeholder="Describe the scope, technology preferences, and expected schedule..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors"></textarea>
                         </div>
 
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyberCyan to-electricViolet text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-cyberCyan/10 hover:opacity-95 transition-opacity">
-                            Send Secure Transmission <i class="fa-solid fa-paper-plane ml-2"></i>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyberCyan to-electricViolet text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-cyberCyan/10 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <span>Send Secure Transmission</span> <i class="fa-solid fa-paper-plane"></i>
                         </button>
                     </form>
                 </div>
@@ -870,11 +873,11 @@
     </div>
 
     <!-- NOTIFICATION POPUP PANEL -->
-    <div id="notificationAlert" class="hidden fixed bottom-6 right-6 z-50 glass-card p-4 rounded-xl border border-emerald-500/30 flex items-center gap-3 shadow-2xl animate-bounce">
-        <span class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-regular fa-circle-check"></i></span>
+    <div id="notificationAlert" class="hidden fixed bottom-6 right-6 z-50 glass-card p-4 rounded-xl border border-emerald-500/30 flex items-center gap-3 shadow-2xl transition-all duration-300">
+        <span id="notificationIcon" class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-regular fa-circle-check"></i></span>
         <div>
-            <p class="text-sm font-semibold text-white">Transmission Sent!</p>
-            <p class="text-xs text-gray-400">Your mock data was processed locally.</p>
+            <p id="notificationTitle" class="text-sm font-semibold text-white">Transmission Sent!</p>
+            <p id="notificationText" class="text-xs text-gray-400">Your secure message has been successfully routed.</p>
         </div>
     </div>
 
@@ -1013,32 +1016,83 @@
             document.body.style.overflow = 'hidden';
         }
 
+        // Close Project Modal
         function closeProjectModal() {
             const modal = document.getElementById('projectModal');
             modal.classList.add('hidden');
             document.body.style.overflow = '';
         }
 
-        // Form Submission handler with simulation notification alerts
-        function handleFormSubmission(event) {
+        // Live Web3Forms Secure Submission Handler
+        async function handleFormSubmission(event) {
             event.preventDefault();
             
-            // Get form fields
-            const name = document.getElementById('clientName').value;
-            const email = document.getElementById('clientEmail').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
+            const form = event.target;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalButtonHTML = submitButton.innerHTML;
+            
+            // Visual loading state trigger
+            submitButton.disabled = true;
+            submitButton.innerHTML = `<span>Transmitting Data...</span> <i class="fa-solid fa-circle-notch animate-spin ml-2"></i>`;
 
-            // Simple notification simulation
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Update success notification and show
+                    showNotification(
+                        "Transmission Sent!",
+                        "Your secure message was successfully sent to Pathum.",
+                        "emerald"
+                    );
+                    form.reset();
+                } else {
+                    throw new Error(result.message || "Failed to route package.");
+                }
+            } catch (error) {
+                // Update error notification and show
+                showNotification(
+                    "Transmission Failed",
+                    error.message || "An issue occurred. Please check your network.",
+                    "red"
+                );
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonHTML;
+            }
+        }
+
+        // Responsive Notification Handler
+        function showNotification(title, text, type) {
             const alertBox = document.getElementById('notificationAlert');
+            const alertIcon = document.getElementById('notificationIcon');
+            const alertTitle = document.getElementById('notificationTitle');
+            const alertText = document.getElementById('notificationText');
+
+            if (type === "emerald") {
+                alertBox.className = "fixed bottom-6 right-6 z-50 glass-card p-4 rounded-xl border border-emerald-500/30 flex items-center gap-3 shadow-2xl animate-bounce";
+                alertIcon.className = "w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg";
+                alertIcon.innerHTML = `<i class="fa-regular fa-circle-check"></i>`;
+            } else {
+                alertBox.className = "fixed bottom-6 right-6 z-50 glass-card p-4 rounded-xl border border-red-500/30 flex items-center gap-3 shadow-2xl animate-bounce";
+                alertIcon.className = "w-8 h-8 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center text-lg";
+                alertIcon.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i>`;
+            }
+
+            alertTitle.innerText = title;
+            alertText.innerText = text;
             alertBox.classList.remove('hidden');
 
             setTimeout(() => {
                 alertBox.classList.add('hidden');
-            }, 4000);
-
-            // Reset form fields
-            document.getElementById('contactForm').reset();
+            }, 5000);
         }
     </script>
 </body>
