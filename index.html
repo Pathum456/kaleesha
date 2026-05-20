@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathum Kaleesha | Full-Stack Software Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F19',
+                        deepSlate: '#1E293B',
+                        cyberCyan: '#06B6D4',
+                        electricViolet: '#8B5CF6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Clash Display', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Premium Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* High-Tech Grid Overlay background */
+        .bg-grid-pattern {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+        }
+
+        /* Ambient Glow Blobs */
+        .glow-cyan {
+            filter: blur(130px);
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+        }
+
+        .glow-violet {
+            filter: blur(130px);
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+        }
+
+        /* Typing Effect Simulation Custom Speed */
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+        .typing-cursor {
+            border-right: 2px solid #06B6D4;
+            animation: blink 0.75s step-end infinite;
+        }
+    </style>
+</head>
+<body class="relative bg-grid-pattern min-h-screen selection:bg-cyberCyan/30 selection:text-white overflow-x-hidden">
+
+    <!-- Global Floating Background Light Sources -->
+    <div class="absolute top-20 left-10 w-[35rem] h-[35rem] glow-cyan pointer-events-none z-0"></div>
+    <div class="absolute top-[40%] right-10 w-[40rem] h-[40rem] glow-violet pointer-events-none z-0"></div>
+    <div class="absolute bottom-20 left-[20%] w-[35rem] h-[35rem] glow-cyan pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Monogram -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyberCyan to-electricViolet flex items-center justify-center font-bold text-white tracking-wider text-lg shadow-lg shadow-cyberCyan/10 group-hover:scale-105 transition-transform">
+                    PK
+                </span>
+                <span class="text-white font-semibold text-lg tracking-wide hidden sm:block group-hover:text-cyberCyan transition-colors">
+                    Pathum <span class="text-cyberCyan group-hover:text-white transition-colors">Kaleesha</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm text-gray-300 hover:text-cyberCyan transition-colors font-medium">About</a>
+                <a href="#skills" class="text-sm text-gray-300 hover:text-cyberCyan transition-colors font-medium">Skills</a>
+                <a href="#projects" class="text-sm text-gray-300 hover:text-cyberCyan transition-colors font-medium">Projects</a>
+                <a href="#experience" class="text-sm text-gray-300 hover:text-cyberCyan transition-colors font-medium">Experience</a>
+                <a href="#awards" class="text-sm text-gray-300 hover:text-cyberCyan transition-colors font-medium">Awards</a>
+                <a href="#contact" class="text-sm text-gray-300 hover:text-cyberCyan transition-colors font-medium">Contact</a>
+            </nav>
+
+            <!-- CTA/Resume Access -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contact" class="px-5 py-2.5 rounded-xl border border-cyberCyan/20 text-cyberCyan hover:bg-cyberCyan/10 transition-all font-medium text-sm text-center">
+                    Hire Me
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-gray-300 hover:text-white focus:outline-none text-2xl z-50">
+                <i id="menuIcon" class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden fixed inset-y-0 right-0 w-80 bg-obsidian/95 backdrop-blur-2xl z-40 border-l border-white/5 flex flex-col p-8 space-y-6 pt-24 shadow-2xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="text-lg text-gray-300 hover:text-cyberCyan transition-colors font-medium"><i class="fa-regular fa-user mr-3 text-cyberCyan"></i>About</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="text-lg text-gray-300 hover:text-cyberCyan transition-colors font-medium"><i class="fa-solid fa-laptop-code mr-3 text-cyberCyan"></i>Skills</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="text-lg text-gray-300 hover:text-cyberCyan transition-colors font-medium"><i class="fa-solid fa-diagram-project mr-3 text-cyberCyan"></i>Projects</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="text-lg text-gray-300 hover:text-cyberCyan transition-colors font-medium"><i class="fa-solid fa-timeline mr-3 text-cyberCyan"></i>Experience</a>
+            <a href="#awards" onclick="toggleMobileMenu()" class="text-lg text-gray-300 hover:text-cyberCyan transition-colors font-medium"><i class="fa-solid fa-trophy mr-3 text-cyberCyan"></i>Awards</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-lg text-gray-300 hover:text-cyberCyan transition-colors font-medium"><i class="fa-regular fa-envelope mr-3 text-cyberCyan"></i>Contact</a>
+            <div class="border-t border-white/10 my-4 pt-6">
+                <a href="#contact" onclick="toggleMobileMenu()" class="w-full block text-center py-3 rounded-xl bg-gradient-to-r from-cyberCyan to-electricViolet text-white font-medium text-sm hover:opacity-95 transition-opacity">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-20">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-[calc(100vh-80px)] flex flex-col justify-center items-start py-12 md:py-20 relative">
+            <!-- Active Status Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border border-cyberCyan/30 mb-8 animate-pulse">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981]"></span>
+                <span class="text-xs text-cyberCyan font-semibold uppercase tracking-wider font-mono">Available for Roles & Consulting</span>
+            </div>
+
+            <!-- Staggered Main Headers -->
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                Crafting Scalable <br class="hidden sm:inline">
+                <span class="bg-gradient-to-r from-white via-cyan-100 to-cyberCyan bg-clip-text text-transparent">Full-Stack Solutions</span><br>
+                <span class="bg-gradient-to-r from-cyberCyan to-electricViolet bg-clip-text text-transparent">& Digital Experiences.</span>
+            </h1>
+
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed font-light">
+                Hi, I'm <strong class="text-white font-semibold">Pathum Kaleesha</strong>. An experienced Full-Stack Software Engineer specializing in <span class="text-cyberCyan">Java</span>, <span class="text-cyberCyan">Angular</span>, and <span class="text-electricViolet font-medium">Spring Boot</span>, committed to building clean enterprise integrations.
+            </p>
+
+            <!-- Action Controllers -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+                <a href="#projects" class="group relative px-8 py-4 rounded-xl bg-gradient-to-r from-cyberCyan to-electricViolet text-white font-medium text-center shadow-lg shadow-cyberCyan/15 overflow-hidden transition-all hover:scale-105 active:scale-95">
+                    <span class="relative z-10">Explore My Work <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></span>
+                </a>
+                <a href="#contact" class="px-8 py-4 rounded-xl glass-card border border-white/10 text-white font-medium text-center hover:bg-white/5 hover:border-cyberCyan/30 transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <i class="fa-regular fa-file-pdf text-cyberCyan"></i> Contact Pathum
+                </a>
+            </div>
+
+            <!-- Interactive Quick Stats bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 w-full mt-16 pt-12 border-t border-white/5">
+                <div class="p-4 rounded-xl glass-card">
+                    <div class="text-3xl font-bold text-cyberCyan">3+ <span class="text-lg font-normal text-gray-400">Years</span></div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Professional Focus</div>
+                </div>
+                <div class="p-4 rounded-xl glass-card">
+                    <div class="text-3xl font-bold text-electricViolet">8+</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Major Completed Systems</div>
+                </div>
+                <div class="p-4 rounded-xl glass-card">
+                    <div class="text-3xl font-bold text-cyberCyan">1st <span class="text-lg font-normal text-gray-400">Place</span></div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">All Island Hackathon</div>
+                </div>
+                <div class="p-4 rounded-xl glass-card">
+                    <div class="text-3xl font-bold text-white">100%</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Responsive Delivery</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & BIOGRAPHY SECTION -->
+        <section id="about" class="py-24 border-t border-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                
+                <!-- Graphic Portrait Area -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-[360px] aspect-[4/5] rounded-2xl overflow-hidden glass-card p-3 border border-white/10 group">
+                        <!-- Holographic frame accents -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyberCyan/10 via-transparent to-electricViolet/10 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full h-full rounded-xl bg-slate-900 flex flex-col justify-between p-6 relative overflow-hidden">
+                            <!-- Inner decorative corner lines -->
+                            <div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-cyberCyan"></div>
+                            <div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-electricViolet"></div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono text-cyberCyan tracking-widest uppercase">// SYS.ENG_PROFILE</span>
+                                <div class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></div>
+                            </div>
+
+                            <div class="my-8 flex flex-col items-center text-center">
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-cyberCyan to-electricViolet flex items-center justify-center mb-4 text-4xl text-white font-bold shadow-xl shadow-cyberCyan/10">
+                                    PK
+                                </div>
+                                <h3 class="text-xl font-bold text-white tracking-wide">Pathum Kaleesha</h3>
+                                <p class="text-xs text-gray-400 mt-1">Full-Stack Software Engineer</p>
+                                <p class="text-xs text-cyan-400 mt-2 font-mono bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-800/20">Galle, Sri Lanka</p>
+                            </div>
+
+                            <div class="space-y-2 border-t border-white/5 pt-4">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-500">Status</span>
+                                    <span class="text-emerald-400 font-mono">ACTIVE_DEVELOPER</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-500">Focus</span>
+                                    <span class="text-white font-mono">Backend / Enterprise</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rich Bio narrative -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-cyberCyan font-semibold text-sm tracking-widest uppercase block">// ABOUT THE ENGINEER</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Bridging Corporate Needs with Modular Software Architecture</h2>
+                    
+                    <p class="text-gray-300 leading-relaxed font-light">
+                        I am a dedicated software engineer with an eye for process modernization. With comprehensive expertise running backend structures in <strong class="text-white">Java</strong> alongside rich frontend layers in <strong class="text-white">Angular</strong>, my focus lies in designing and building secure systems that streamline critical business logic, eliminate data red-tape, and perform elegantly under heavy enterprise workloads.
+                    </p>
+
+                    <p class="text-gray-400 leading-relaxed font-light text-sm">
+                        Combining academic rigor from my Bachelor of Engineering (Hons) path from London Metropolitan University with intensive hackathon leadership, I have spearheaded the transformation of complex legacy pipelines into intuitive modern platforms.
+                    </p>
+
+                    <!-- Personal Information Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-cyberCyan"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Education</p>
+                                <p class="text-sm text-gray-200">B.Eng (Hons) Software Eng.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-electricViolet"><i class="fa-solid fa-location-dot"></i></span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Location</p>
+                                <p class="text-sm text-gray-200">Galle, Sri Lanka</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-electricViolet"><i class="fa-solid fa-calendar-days"></i></span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Availability</p>
+                                <p class="text-sm text-gray-200">Immediate / Remote / Hybrid</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-cyberCyan"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Direct Access</p>
+                                <p class="text-sm text-gray-200">pathumkaleesha618@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TECH STACK & SYSTEM CAPABILITIES -->
+        <section id="skills" class="py-24 border-t border-white/5">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyberCyan font-semibold text-sm tracking-widest uppercase block">// SYSTEM CAPABILITIES</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Engineered to Handle Scale & Speed</h2>
+                <p class="text-gray-400 mt-4">Structured into specialized compartments, here is my primary technical toolkit for building scalable systems.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Category 1: Backend Frameworks -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden group hover:border-cyberCyan/30 transition-all">
+                    <div class="absolute top-0 left-0 h-[3px] w-1/3 bg-cyberCyan"></div>
+                    <span class="text-3xl mb-6 block text-cyberCyan"><i class="fa-solid fa-server"></i></span>
+                    <h3 class="text-xl font-bold text-white mb-4">Robust Backend & Frameworks</h3>
+                    <p class="text-sm text-gray-400 mb-6">Building performant systems utilizing robust backend design patterns.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Java (SE/EE)</span>
+                            <span class="text-xs text-cyberCyan font-mono">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Spring Boot & MVC</span>
+                            <span class="text-xs text-cyberCyan font-mono">Experienced</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Hibernate / ORM</span>
+                            <span class="text-xs text-cyberCyan font-mono">Database Layer</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Node.js / Express</span>
+                            <span class="text-xs text-cyberCyan font-mono">Familiar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Frontend Architectures -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden group hover:border-electricViolet/30 transition-all">
+                    <div class="absolute top-0 left-0 h-[3px] w-1/3 bg-electricViolet"></div>
+                    <span class="text-3xl mb-6 block text-electricViolet"><i class="fa-solid fa-code"></i></span>
+                    <h3 class="text-xl font-bold text-white mb-4">Interactive Frontend Architecture</h3>
+                    <p class="text-sm text-gray-400 mb-6">Designing responsive, fast loading, and fluid client-side platforms.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Angular & Material</span>
+                            <span class="text-xs text-electricViolet font-mono">Core</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">React & Next.js</span>
+                            <span class="text-xs text-electricViolet font-mono">Modern Tech</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Tailwind CSS & Bootstrap</span>
+                            <span class="text-xs text-electricViolet font-mono">Responsive</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Flutter (Mobile)</span>
+                            <span class="text-xs text-electricViolet font-mono">Cross-Platform</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Database & Tools -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden group hover:border-cyberCyan/30 transition-all">
+                    <div class="absolute top-0 left-0 h-[3px] w-1/3 bg-cyan-400"></div>
+                    <span class="text-3xl mb-6 block text-cyan-400"><i class="fa-solid fa-database"></i></span>
+                    <h3 class="text-xl font-bold text-white mb-4">Databases & Operations</h3>
+                    <p class="text-sm text-gray-400 mb-6">Optimizing indexing schemas, repository patterns, and query workflows.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">MySQL & SQL Query Tuning</span>
+                            <span class="text-xs text-cyan-400 font-mono">High Perf</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">MongoDB / NoSQL</span>
+                            <span class="text-xs text-cyan-400 font-mono">Dynamic Schemas</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">Git, GitLab & Maven</span>
+                            <span class="text-xs text-cyan-400 font-mono">CI/CD Flow</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white/5 p-2.5 rounded-lg border border-white/5">
+                            <span class="text-sm font-medium">IoT Protocols & Rest APIs</span>
+                            <span class="text-xs text-cyan-400 font-mono">Hardware Bridges</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS BENTO SECTION -->
+        <section id="projects" class="py-24 border-t border-white/5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div>
+                    <span class="text-cyberCyan font-semibold text-sm tracking-widest uppercase block">// ARCHITECTURAL SHOWCASE</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Production-Ready Environments</h2>
+                    <p class="text-gray-400 mt-2">A curated selection of real-world corporate assignments and award-winning solutions.</p>
+                </div>
+                <!-- Interactive Filter Controls -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all')" id="btn-all" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyberCyan text-obsidian transition-all">All Projects</button>
+                    <button onclick="filterProjects('enterprise')" id="btn-enterprise" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">Enterprise & ERP</button>
+                    <button onclick="filterProjects('iot-mobile')" id="btn-iot-mobile" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">Mobile & IoT</button>
+                    <button onclick="filterProjects('web-apps')" id="btn-web-apps" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">Web Apps & Booking</button>
+                </div>
+            </div>
+
+            <!-- PROJECTS BENTO-STYLE GRID -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8" id="projectsGrid">
+                
+                <!-- Project 1: AI-Driven Career Bridge System (Award Winning, Width 7/12) -->
+                <div class="project-card lg:col-span-7 glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-cyberCyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all group" data-category="enterprise">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-cyan-950 text-cyberCyan border border-cyan-800/30">
+                                <i class="fa-solid fa-trophy mr-1 text-yellow-500"></i> HACKATHON WINNER (1st PLACE)
+                            </span>
+                            <span class="text-gray-500 font-mono text-xs">ESOFT Hackathon</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyberCyan transition-colors">AI-Driven Career Bridge System</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Developed a high-impact recruitment engine tailored to bridge the transition between universities and corporates. Implemented custom student analytical metrics, real-time job-matching algorithms, and an automated professional CV generation motor.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Java</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Spring Boot</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Angular</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">MySQL</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openProjectModal('career-bridge')" class="px-5 py-2.5 rounded-xl bg-cyberCyan text-obsidian text-xs font-bold hover:scale-105 transition-all">
+                            View Case Study
+                        </button>
+                        <span class="text-xs text-gray-500 font-mono"><i class="fa-solid fa-network-wired mr-1"></i> Fullstack Architecture</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Bio Foods ERP System (Width 5/12) -->
+                <div class="project-card lg:col-span-5 glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-electricViolet/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] transition-all group" data-category="enterprise">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-violet-950 text-electricViolet border border-violet-800/30">
+                                ENTERPRISE ERP
+                            </span>
+                            <span class="text-gray-500 font-mono text-xs">Bio Foods Pvt Ltd</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-electricViolet transition-colors">ERP System Modernization</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Directed query tuning and re-engineered core accounting, payroll, and manufacturing workflows. Optimized large-scale relational datasets, achieving substantial query performance gains.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Spring MVC</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">JSP</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">MySQL</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">GitLab</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openProjectModal('biofoods')" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold hover:scale-105 transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: Newsfirst Election CMS (Width 5/12) -->
+                <div class="project-card lg:col-span-5 glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-cyberCyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all group" data-category="web-apps">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-cyan-950 text-cyberCyan border border-cyan-800/30">
+                                HIGH-AVAILABILITY CMS
+                            </span>
+                            <span class="text-gray-500 font-mono text-xs">Capital Maharaja</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyberCyan transition-colors">Newsfirst Election System</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Engineered high-availability live-broadcasting modules representing real-time results and party statistics, backed by secure role-based access authorization gates.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Angular</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Node.js</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Spring Security</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Bootstrap</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openProjectModal('newsfirst')" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold hover:scale-105 transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4: CMG Help Mobile Application (Width 7/12) -->
+                <div class="project-card lg:col-span-7 glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-electricViolet/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] transition-all group" data-category="iot-mobile">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-violet-950 text-electricViolet border border-violet-800/30">
+                                SECURITY & MOBILE
+                            </span>
+                            <span class="text-gray-500 font-mono text-xs">CMG Workplace App</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-electricViolet transition-colors">CMG Help Mobile App</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            A dual-platform (iOS & Android) responsive communication hub containing instant SOS emergency alert triggers alongside secure cross-department operational communication.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Flutter</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Spring Boot</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">RESTful APIs</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Socket</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openProjectModal('cmg-help')" class="px-5 py-2.5 rounded-xl bg-electricViolet text-white text-xs font-bold hover:scale-105 transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5: IoT Mobile App for Smart Home Automation -->
+                <div class="project-card lg:col-span-6 glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-cyberCyan/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all group" data-category="iot-mobile">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-cyan-950 text-cyberCyan border border-cyan-800/30">
+                                IOT INTEGRATION
+                            </span>
+                            <span class="text-gray-500 font-mono text-xs">Kevilton Products</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyberCyan transition-colors">IoT Smart Home Middleware</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            Architected lightweight communication endpoints to trigger real-time, low-latency relay triggers. Developed custom scheduling timers to manage electrical hardware targets remotely.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Java SE</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Spring MVC</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">IoT Protocols</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">MySQL</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openProjectModal('kevilton-iot')" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold hover:scale-105 transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 6: Tourism & Destination Management Platform -->
+                <div class="project-card lg:col-span-6 glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-electricViolet/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] transition-all group" data-category="web-apps">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-violet-950 text-electricViolet border border-violet-800/30">
+                                CLIENT WORK
+                            </span>
+                            <span class="text-gray-500 font-mono text-xs">International Clients</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-electricViolet transition-colors">Tourism & Destination Hub</h3>
+                        <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                            A fast loading, conversion-focused tourism portal. Features a responsive inquiry funnel linked directly to client management tools, optimized for high visibility across global search engines.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">React</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Node.js</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">MongoDB</span>
+                            <span class="text-xs bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Tailwind CSS</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openProjectModal('tourism-hub')" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold hover:scale-105 transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CAREER EXPERIENCE TIMELINE -->
+        <section id="experience" class="py-24 border-t border-white/5">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyberCyan font-semibold text-sm tracking-widest uppercase block">// CAREER TIMELINE</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Professional Growth & Contributions</h2>
+                <p class="text-gray-400 mt-4">Review my progression spanning full-time software engineering roles and independent consulting assignments.</p>
+            </div>
+
+            <!-- Vertical Timeline Structure -->
+            <div class="relative max-w-4xl mx-auto border-l-2 border-slate-800 ml-4 md:ml-auto">
+                
+                <!-- Experience Item 1 -->
+                <div class="mb-12 relative pl-8 md:pl-12 group">
+                    <!-- Anchor Badge Node -->
+                    <span class="absolute -left-3.5 top-0.5 w-7 h-7 rounded-full bg-cyberCyan flex items-center justify-center text-obsidian text-xs font-bold border-4 border-obsidian group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </span>
+                    
+                    <div class="glass-card rounded-xl p-6 hover:border-cyberCyan/20 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Freelance Software Engineer & IT Consultant</h3>
+                                <p class="text-sm text-cyberCyan">Direct Client Consulting</p>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-cyan-950/40 text-cyberCyan font-mono text-xs border border-cyan-800/30 w-fit">
+                                Oct 2023 - Present
+                            </span>
+                        </div>
+                        <ul class="text-sm text-gray-400 space-y-2.5 list-disc list-inside font-light leading-relaxed">
+                            <li>Primary digital transformation specialist identifying process improvements for local enterprise companies.</li>
+                            <li>Designed custom ERP architectures and booking engines mapped to unique client business operations.</li>
+                            <li>Conducted complete requirement translation, delivering secure database models and responsive frontend experiences.</li>
+                            <li>Maintained production servers, scaling storage capabilities to keep performance degradation at zero.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="mb-12 relative pl-8 md:pl-12 group">
+                    <!-- Anchor Badge Node -->
+                    <span class="absolute -left-3.5 top-0.5 w-7 h-7 rounded-full bg-electricViolet flex items-center justify-center text-white text-xs font-bold border-4 border-obsidian group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </span>
+                    
+                    <div class="glass-card rounded-xl p-6 hover:border-electricViolet/20 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Software Engineer</h3>
+                                <p class="text-sm text-electricViolet">Bio Foods (Pvt) Ltd</p>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-violet-950/40 text-electricViolet font-mono text-xs border border-violet-800/30 w-fit">
+                                Apr 2023 - Oct 2025
+                            </span>
+                        </div>
+                        <ul class="text-sm text-gray-400 space-y-2.5 list-disc list-inside font-light leading-relaxed">
+                            <li>Collaborated with cross-functional development groups, receiving positive evaluations for architectural focus and fast deployment cycles.</li>
+                            <li>Engineered highly optimized queries against relational MySQL manufacturing databases containing large datasets.</li>
+                            <li>Re-coded complex calculation workflows for ERP financial elements using Spring MVC and legacy JSP, protecting reporting data accuracy.</li>
+                            <li>Maintained a secure GitLab development pipeline, performing rigorous integration test passes.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="mb-4 relative pl-8 md:pl-12 group">
+                    <!-- Anchor Badge Node -->
+                    <span class="absolute -left-3.5 top-0.5 w-7 h-7 rounded-full bg-cyan-500 flex items-center justify-center text-obsidian text-xs font-bold border-4 border-obsidian group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    
+                    <div class="glass-card rounded-xl p-6 hover:border-cyan-500/20 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Software Engineering Intern</h3>
+                                <p class="text-sm text-cyan-400">Capital Maharaja Group</p>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-cyan-950/40 text-cyan-400 font-mono text-xs border border-cyan-800/30 w-fit">
+                                Nov 2022 - May 2023
+                            </span>
+                        </div>
+                        <ul class="text-sm text-gray-400 space-y-2.5 list-disc list-inside font-light leading-relaxed">
+                            <li>Supported multi-department communication software using modern frameworks, completing a full 6-month rotation.</li>
+                            <li>Created custom components for Flutter-based mobile applications and integrated backends via robust RESTful APIs.</li>
+                            <li>Wrote clean, documentation-friendly code under strict Scrum workflows using Maven, Spring Boot, and Spring Security.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ACADEMIC & AWARDS SECTION -->
+        <section id="awards" class="py-24 border-t border-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Academic Credentials Grid -->
+                <div>
+                    <span class="text-cyberCyan font-semibold text-sm tracking-widest uppercase block">// ACADEMIC HISTORY</span>
+                    <h2 class="text-3xl font-bold mt-2 mb-8">Academic Qualifications</h2>
+
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6 relative overflow-hidden">
+                            <span class="text-xs font-mono text-cyberCyan block mb-1">Expected Graduation: 2026</span>
+                            <h3 class="text-lg font-bold text-white">B.Eng (Hons) in Software Engineering</h3>
+                            <p class="text-sm text-gray-400 mt-1">ESOFT Metro Campus (Affiliated with London Metropolitan University, UK)</p>
+                        </div>
+
+                        <div class="glass-card rounded-xl p-6 relative overflow-hidden">
+                            <span class="text-xs font-mono text-cyberCyan block mb-1">2021 - 2023</span>
+                            <h3 class="text-lg font-bold text-white">Graduate Diploma in Software Engineering (GDSE)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Institute of Software Engineering (IJSE), Sri Lanka</p>
+                        </div>
+
+                        <div class="glass-card rounded-xl p-6 relative overflow-hidden">
+                            <span class="text-xs font-mono text-gray-500 block mb-1">Advanced Levels (2019)</span>
+                            <h3 class="text-lg font-bold text-white">Physical Science stream (Mathematics)</h3>
+                            <p class="text-sm text-gray-400 mt-1">Vidyaloka College, Galle</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hackathon & Honours Column -->
+                <div>
+                    <span class="text-electricViolet font-semibold text-sm tracking-widest uppercase block">// HONOURS & ACHIEVEMENTS</span>
+                    <h2 class="text-3xl font-bold mt-2 mb-8">Hackathons & Success</h2>
+
+                    <div class="space-y-6">
+                        
+                        <!-- 1st Place All Island -->
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-amber-500">
+                            <div class="flex items-start gap-4">
+                                <span class="text-3xl text-amber-500 mt-1"><i class="fa-solid fa-trophy"></i></span>
+                                <div>
+                                    <span class="px-2.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-500 font-mono border border-amber-500/20 uppercase">Winner (1st Place)</span>
+                                    <h3 class="text-lg font-bold text-white mt-2">All Island ESOFT Hackathon</h3>
+                                    <p class="text-sm text-gray-400 mt-1 leading-relaxed">
+                                        Guided a high-performance development team of 4 members to construct and pitch an AI-driven recruitment portal. Awarded top innovation among all branches island-wide.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- IJSE Participant -->
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyan-500">
+                            <div class="flex items-start gap-4">
+                                <span class="text-3xl text-cyan-500 mt-1"><i class="fa-solid fa-fire"></i></span>
+                                <div>
+                                    <span class="px-2.5 py-0.5 rounded text-[10px] bg-cyan-500/10 text-cyan-500 font-mono border border-cyan-500/20 uppercase">Participant</span>
+                                    <h3 class="text-lg font-bold text-white mt-2">IJSE Internal Hackathon</h3>
+                                    <p class="text-sm text-gray-400 mt-1 leading-relaxed">
+                                        Engaged in a high-intensity, 24-hour programming run focusing on swift product ideation and database integration.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-24 border-t border-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- Left Details Info Column -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-cyberCyan font-semibold text-sm tracking-widest uppercase block">// INITIATE ENGAGEMENT</span>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2">Let's Discuss Your Next Initiative</h2>
+                        <p class="text-gray-400 mt-4 leading-relaxed">
+                            Have a platform modernization, database tuning task, or fullstack requirement in mind? Get in touch to schedule a detailed discovery sync.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="mailto:pathumkaleesha618@gmail.com" class="flex items-center gap-4 p-4 rounded-xl glass-card hover:border-cyberCyan/30 transition-all group">
+                            <span class="w-12 h-12 rounded-xl bg-cyan-950/40 text-cyberCyan flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                <i class="fa-regular fa-envelope"></i>
+                            </span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Email Address</p>
+                                <p class="text-sm text-gray-200">pathumkaleesha618@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <a href="tel:+94707921473" class="flex items-center gap-4 p-4 rounded-xl glass-card hover:border-electricViolet/30 transition-all group">
+                            <span class="w-12 h-12 rounded-xl bg-violet-950/40 text-electricViolet flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Telephone</p>
+                                <p class="text-sm text-gray-200">+94 70 792 1473</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center gap-4 p-4 rounded-xl glass-card">
+                            <span class="w-12 h-12 rounded-xl bg-white/5 text-gray-300 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Primary Location</p>
+                                <p class="text-sm text-gray-200">Galle, Sri Lanka</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Developer Networks Row -->
+                    <div class="pt-4">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">Connect on Professional Networks</p>
+                        <div class="flex gap-3">
+                            <a href="https://www.linkedin.com/in/pathum-kaleesha/" target="_blank" class="w-10 h-10 rounded-lg glass-card text-gray-400 hover:text-cyberCyan flex items-center justify-center transition-all hover:scale-105"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://github.com/Pathum456" target="_blank" class="w-10 h-10 rounded-lg glass-card text-gray-400 hover:text-cyberCyan flex items-center justify-center transition-all hover:scale-105"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://stackoverflow.com/users/19969608/pathum-kaleesha" target="_blank" class="w-10 h-10 rounded-lg glass-card text-gray-400 hover:text-cyberCyan flex items-center justify-center transition-all hover:scale-105"><i class="fa-brands fa-stack-overflow"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interaction Messaging Form -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleFormSubmission(event)" class="glass-card rounded-2xl p-8 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="clientName">Your Name</label>
+                                <input id="clientName" required type="text" placeholder="John Doe" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="clientEmail">Email Address</label>
+                                <input id="clientEmail" required type="email" placeholder="john@example.com" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="subject">Project Subject</label>
+                            <input id="subject" required type="text" placeholder="Enterprise System integration" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2" for="message">Detailed Requirement Brief</label>
+                            <textarea id="message" required rows="5" placeholder="Describe the scope, technology preferences, and expected schedule..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyberCyan transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyberCyan to-electricViolet text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-cyberCyan/10 hover:opacity-95 transition-opacity">
+                            Send Secure Transmission <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MONOGRAM -->
+    <footer class="border-t border-white/5 bg-obsidian/80 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyberCyan to-electricViolet flex items-center justify-center font-bold text-white text-sm">
+                    PK
+                </span>
+                <span class="text-xs text-gray-400">Pathum Kaleesha &copy; 2026. All rights and systems reserved.</span>
+            </div>
+            
+            <div class="flex gap-6 text-xs text-gray-500">
+                <a href="#about" class="hover:text-cyberCyan transition-colors">About</a>
+                <a href="#skills" class="hover:text-cyberCyan transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-cyberCyan transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-cyberCyan transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CASE STUDY MODALS (MODAL SYSTEM FOR SHOWCASES) -->
+    <div id="projectModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card max-w-3xl w-full rounded-2xl overflow-hidden shadow-2xl relative">
+            
+            <!-- Modal Header Accent bar -->
+            <div class="h-[4px] bg-gradient-to-r from-cyberCyan to-electricViolet w-full"></div>
+            
+            <!-- Close Trigger -->
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl z-10 bg-white/5 w-10 h-10 rounded-xl flex items-center justify-center border border-white/5 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Content Injector -->
+            <div id="modalContent" class="p-8 space-y-6">
+                <!-- Content will dynamically swap based on choice -->
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POPUP PANEL -->
+    <div id="notificationAlert" class="hidden fixed bottom-6 right-6 z-50 glass-card p-4 rounded-xl border border-emerald-500/30 flex items-center gap-3 shadow-2xl animate-bounce">
+        <span class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-regular fa-circle-check"></i></span>
+        <div>
+            <p class="text-sm font-semibold text-white">Transmission Sent!</p>
+            <p class="text-xs text-gray-400">Your mock data was processed locally.</p>
+        </div>
+    </div>
+
+    <!-- SCRIPT INFRASTRUCTURE -->
+    <script>
+        // Interactive Mobile Drawer Controller
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars-staggered';
+            } else {
+                icon.className = 'fa-solid fa-xmark';
+            }
+        }
+
+        // Projects Filter System
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = ['all', 'enterprise', 'iot-mobile', 'web-apps'];
+            
+            // Set active states on control buttons
+            buttons.forEach(btnId => {
+                const button = document.getElementById(`btn-${btnId}`);
+                if (btnId === category) {
+                    button.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-cyberCyan text-obsidian transition-all";
+                } else {
+                    button.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-all";
+                }
+            });
+
+            // Transition filter opacity
+            cards.forEach(card => {
+                const matches = category === 'all' || card.getAttribute('data-category') === category;
+                if (matches) {
+                    card.style.opacity = '0';
+                    card.classList.remove('hidden');
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                    }, 50);
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Structured Case Studies Mock Content Database
+        const modalData = {
+            'career-bridge': {
+                tag: 'AI-Driven Career Bridge System',
+                title: 'Automated HR Pipeline Integration Platform',
+                award: 'All Island ESOFT Hackathon (1st Place winning deployment)',
+                problem: 'Graduates struggle with direct resume translation, while corporate partners face extreme friction in sourcing validated candidates matched exactly to technical requirements.',
+                solution: 'Guided team development producing dynamic profiling dashboards. Architected an auto-CV rendering mechanism that maps direct achievements to matched role templates, with continuous sync modules to automatically submit applications based on skills parsing.',
+                stack: 'Spring Boot, Java, Angular, Material Components, MySQL'
+            },
+            'biofoods': {
+                tag: 'Bio Foods ERP Enhancements',
+                title: 'Performance & Logistics Core Re-engineering',
+                award: 'Production Enterprise System Integration (2023-2025)',
+                problem: 'Legacy components suffered from performance bottlenecks when generating monthly logs, accompanied by data integrity friction in core payroll files.',
+                solution: 'Migrated and optimized outdated database configurations, speeding up query execution times in heavy tables. Restructured Spring MVC controller chains, protecting accounting inputs with strict validation triggers.',
+                stack: 'Java SE, Spring MVC, JSP, MySQL, GitLab Pipelines'
+            },
+            'newsfirst': {
+                tag: 'Newsfirst Election Broadcast Portal',
+                title: 'High-Availability Live-Results Content System',
+                award: 'Capital Maharaja Group Deployment',
+                problem: 'During high-traffic national elections, data ingestion endpoints face massive peak volumes that cannot tolerate lag or service crashes.',
+                solution: 'Developed interactive dashboards representing immediate party statistics. Tied high-throughput REST streams with strict role authorization using Spring Security configurations.',
+                stack: 'Angular, Node.js, Spring Boot, Spring Security, Bootstrap'
+            },
+            'cmg-help': {
+                tag: 'CMG Help Security Client',
+                title: 'Workforce Enterprise Communication & Safety Suite',
+                award: 'Workplace Operations Deployment',
+                problem: 'Securing immediate physical hazard notifications and dispatch capabilities for thousands of distributed internal employees across business centers.',
+                solution: 'Constructed responsive mobile environments via Flutter, with high-priority background listeners linking back to dispatch consoles. Embedded private internal communication networks to ensure fluid business operations.',
+                stack: 'Flutter, Dart, Spring Boot backend, RESTful API endpoints'
+            },
+            'kevilton-iot': {
+                tag: 'IoT Home Automation Middleware',
+                title: 'Hardware Bridging & Remote Control Services',
+                award: 'Kevilton Electrical Products IoT Trial',
+                problem: 'Standard electrical hardware systems struggle with latency when transitioning triggers through standard server configurations.',
+                solution: 'Crafted simple Java SE REST endpoints, facilitating device discovery and scheduling handlers. Optimized command processing times to prevent relay delay.',
+                stack: 'Java SE, Spring MVC, MySQL, IoT communication streams'
+            },
+            'tourism-hub': {
+                tag: 'Tourism & Booking Portal',
+                title: 'Search-Optimized Lead Management System',
+                award: 'Direct Client Project Execution',
+                problem: 'Travel providers struggle with standard template landing pages that fail on performance metrics and drop inquiries due to complex checkouts.',
+                solution: 'Crafted highly custom user journeys highlighting storytelling media. Built clean MongoDB document storage routines to hold booking inquiries and trigger automated tracking emails.',
+                stack: 'React, Node.js, MongoDB, Tailwind CSS styling libraries'
+            }
+        };
+
+        // Open/Close Case Study modal handlers
+        function openProjectModal(key) {
+            const data = modalData[key];
+            if (!data) return;
+
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-mono px-3 py-1 bg-white/5 text-cyberCyan border border-cyberCyan/20 rounded-full">${data.tag}</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white tracking-wide">${data.title}</h3>
+                    <p class="text-xs text-amber-400 font-mono"><i class="fa-solid fa-circle-info mr-1"></i> Context: ${data.award}</p>
+                    
+                    <div class="border-t border-white/5 pt-4 space-y-4">
+                        <div>
+                            <h4 class="text-xs uppercase tracking-wider text-gray-500 font-bold mb-1">Scope & Challenge</h4>
+                            <p class="text-sm text-gray-300 font-light leading-relaxed">${data.problem}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-wider text-gray-500 font-bold mb-1">Architecture & Solution</h4>
+                            <p class="text-sm text-gray-300 font-light leading-relaxed">${data.solution}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-wider text-gray-500 font-bold mb-1 font-mono">Engineered Stack</h4>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${data.stack.split(', ').map(tech => `<span class="px-2 py-1 rounded bg-white/5 text-xs text-gray-200 border border-white/10 font-mono">${tech}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Form Submission handler with simulation notification alerts
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            
+            // Get form fields
+            const name = document.getElementById('clientName').value;
+            const email = document.getElementById('clientEmail').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Simple notification simulation
+            const alertBox = document.getElementById('notificationAlert');
+            alertBox.classList.remove('hidden');
+
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 4000);
+
+            // Reset form fields
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
